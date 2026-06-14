@@ -1,0 +1,138 @@
+/* =========================================================
+   Logistics Monitor — Design tokens & estilos globales
+   ========================================================= */
+
+:root {
+  /* Paleta — modo oscuro (por defecto) */
+  --color-bg: #0b1220;
+  --color-surface: #141d30;
+  --color-surface-alt: #1b2740;
+  --color-border: #2a3650;
+  --color-text: #e7ecf5;
+  --color-text-muted: #8c9ab8;
+
+  /* Acentos y estados */
+  --color-accent: #36d6c5;
+  --color-accent-soft: rgba(54, 214, 197, 0.14);
+  --color-warning: #ffc857;
+  --color-warning-soft: rgba(255, 200, 87, 0.14);
+  --color-danger: #ff6b6b;
+  --color-danger-soft: rgba(255, 107, 107, 0.14);
+  --color-neutral: #8893ad;
+  --color-neutral-soft: rgba(136, 147, 173, 0.14);
+
+  /* Tipografía */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  /* Layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-panel: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --header-height: 64px;
+}
+
+[data-theme="light"] {
+  --color-bg: #f3f5fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f8;
+  --color-border: #dee3f0;
+  --color-text: #1a2333;
+  --color-text-muted: #5c6b85;
+
+  --color-accent-soft: rgba(15, 164, 148, 0.12);
+  --color-warning-soft: rgba(184, 130, 0, 0.12);
+  --color-danger-soft: rgba(214, 58, 58, 0.1);
+  --color-neutral-soft: rgba(92, 107, 133, 0.1);
+  --color-accent: #0fa494;
+  --color-warning: #b88200;
+  --color-danger: #d63a3a;
+  --color-neutral: #5c6b85;
+
+  --shadow-panel: 0 20px 60px rgba(40, 50, 80, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+button {
+  font-size: 0.95rem;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* Texto monoespaciado para datos "operativos": placas, ids, fechas */
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* Scrollbar discreto */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 99px;
+}
+
+/* Foco visible para accesibilidad */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Utilidad para ocultar visualmente pero mantener accesible */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
